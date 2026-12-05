@@ -1,0 +1,7 @@
+use ./lib
+
+export test SkillTriggersAreDistinct:
+    expects:
+        The useWhen of crux-spec-describe names the case where crux-spec-develop
+        applies, and the useWhen of crux-spec-develop names the case where
+        crux-spec-describe applies.

@@ -1,0 +1,7 @@
+use ./lib
+
+export test InterviewStateStaysOutOfSpec:
+    expects:
+        crux-spec-develop keeps the question budget and the interview progress
+        out of the exported specification, and removes that state when the user
+        accepts the specification.

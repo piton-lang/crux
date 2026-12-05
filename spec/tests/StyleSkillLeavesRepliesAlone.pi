@@ -1,0 +1,7 @@
+use ./lib
+
+export test StyleSkillLeavesRepliesAlone:
+    expects:
+        The crux-spec-style skill gives rules for Piton source only. It does not
+        tell the agent to write its replies in ASD-STE100, and it does not set a
+        shape for replies.

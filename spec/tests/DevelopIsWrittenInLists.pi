@@ -1,0 +1,7 @@
+use ./lib
+
+export test DevelopIsWrittenInLists:
+    expects:
+        The prose of crux-spec-develop is in short sentences and vertical lists.
+        No paragraph in it has more than 6 sentences, and requirements are kept
+        apart from examples.

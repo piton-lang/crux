@@ -1,0 +1,6 @@
+use ./lib
+
+export test InteractiveSkillsLoadStyle:
+    expects:
+        crux-spec-describe and crux-spec-develop tell the agent to load the
+        crux-spec-style skill before it writes, changes or refactors a .pi file.

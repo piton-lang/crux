@@ -1,0 +1,7 @@
+use ./lib
+
+export test OneExportPerFile:
+    expects:
+        Each .pi file under spec/lib, spec/skills and spec/instructions declares
+        at most one exported anchor, or has a comment at the top of the file
+        that gives the reason for more.

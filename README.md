@@ -7,7 +7,7 @@ It needs piton 0.2.8 or newer, for `project-instruction`.
 | Skill | What it does |
 | --- | --- |
 | `crux-spec-describe` | Takes descriptions and statements about what to build, one at a time, and writes each one into the specification. After each statement it places the requirement, resolves conflicts with the user, refactors to keep the specification simple, validates the build, and asks for the next statement. |
-| `crux-spec-develop` | Transforms a project idea, however vague, a feature request, technical question, or high-level requirement into a well-researched, appropriately detailed specification, including structured feature proposals that remain proposals until accepted, balancing research, decomposition, and focused clarification, and integrating only authorized changes. For a new project it runs a short, budgeted interview to an initial specification, then lets the user accept it or keep refining it in further rounds. |
+| `crux-spec-develop` | Turns an idea, a feature request, a technical question or a high-level requirement into a specification. It researches what is uncertain, decomposes the work, and asks a short, budgeted series of questions. It also writes feature proposals, which stay proposals until accepted. For a new project it writes an initial specification, then lets the user accept it or keep refining it in rounds. |
 | `crux-spec-style` | Gives the rules for clean Piton specifications: structure, modules, reuse, inheritance, prose and refactoring. Used whenever `.pi` source is written, changed, refactored or reviewed. A refactor must leave the generated output unchanged except for headings and section order. |
 
 The package is installed with the Piton package manager and compiled by the consuming
@@ -72,11 +72,11 @@ by the consuming project's adapters into that tool's skill directory.
 | `spec/skills/index.pi` | Skills index. Re-exports each skill family's index. |
 | `spec/instructions/` | Project instructions, one per file, with `index.pi` re-exporting them. Belay writes each one to the instruction file at the consuming project's root. |
 | `spec/skills/spec/` | Specification skills (`crux-spec-*`), one per file, named after the skill anchor, with `index.pi` re-exporting them. |
-| `spec/lib/BaseSpecSkill.pi` | Abstract base every skill extends. It is never compiled or emitted on its own; its shared properties are inherited by each concrete skill and serialized as sections after that skill's own prompt. |
-| `spec/lib/PitonFluency.pi` | Abstract base holding the instruction for reading Piton fluency, inherited through `BaseSpecSkill`. |
-| `spec/lib/SpecWriting.pi` | Abstract base that embeds the spec-writing rules, inherited through `BaseSpecSkill`. |
-| `spec/lib/spec/` | The spec-writing rules, one fragment anchor per file (`SpecStructure`, `SpecOrganization`, `SpecReuse`, `SpecInheritance`, `SpecProse`, `SpecExpressions`, `SpecRefactoring`). Each is the single source of its rules and is embedded by `SpecWriting`. |
-| `evals/` | Conversational evaluation scenarios for the skills, run in a live agent session. Static checks do not substitute for them. |
+| `spec/lib/InteractiveSpecSkill.pi` | Abstract base of the skills that talk with the user (`crux-spec-describe`, `crux-spec-develop`). It reserves a `workflow` slot first, so each skill's own steps render before the shared sections, then adds the reply rules (ASD-STE100, reply shape, collaboration) and tells the agent to load `crux-spec-style`. |
+| `spec/lib/AsdSte100.pi`, `PitonFluency.pi`, `WorkingWithPiton.pi` | Shared fragment anchors. Each holds one `rules` property that skills embed. |
+| `spec/skills/spec/CruxSpecStyle.pi` | The style skill. It embeds every spec rule fragment, and it is the only skill that does. Its rules cover Piton source only and do not change how the agent replies. |
+| `spec/lib/spec/` | The spec-writing rules, one fragment anchor per file (`SpecStructure`, `SpecOrganization`, `SpecReuse`, `SpecInheritance`, `SpecProse`, `SpecExpressions`, `SpecRefactoring`). Each is the single source of its rules. |
+| `spec/tests/` | `piton test` tests, one per file, judged against the spec. `lib/index.pi` holds their shared base and context. Consumers skip them, because tests in `tethers/` do not run. |
 
 Only the tree under the package `root` (`spec/`) is installed into
 `tethers/crux/`. The adapters in `piton.config.pi` only drive
@@ -89,6 +89,7 @@ piton check
 piton format --check
 piton build
 piton reach
+piton test
 ```
 
 Generated output (`.claude/`, `.codex/`, `.agents/`, `.opencode/`,

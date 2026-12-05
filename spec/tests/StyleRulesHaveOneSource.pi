@@ -1,0 +1,7 @@
+use ./lib
+
+export test StyleRulesHaveOneSource:
+    expects:
+        Each rule set for spec style (structure, organization, reuse,
+        inheritance, prose, expressions, refactoring) is written in exactly one
+        file, and no skill copies its text by hand.

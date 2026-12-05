@@ -1,0 +1,9 @@
+from @piton/test import Test
+
+export abstract anchor CruxTest extends Test as test:
+    context:
+        Crux is a Piton package of agent skills. Its source is under spec/.
+        Belay compiles each skill to a SKILL.md file. Piton keeps an overridden
+        key at the position where a base first declares it, and it renders the
+        properties of an anchor in that order.
+    tags: [crux]

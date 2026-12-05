@@ -1,0 +1,7 @@
+use ./lib
+
+export test StyleTriggerNamesSpecEdits:
+    expects:
+        The description or useWhen of crux-spec-style names the edit of a .pi
+        file, the addition of a property, a refactor of the specification, and a
+        review of Piton source.

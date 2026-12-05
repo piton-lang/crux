@@ -1,6 +1,7 @@
 use @piton/belay
 use @piton/config
 use @piton/packaging
+use @piton/test
 
 from @piton/belay import ClaudeCodeAdapter, CodexAdapter, OpenCodeAdapter
 
@@ -10,6 +11,7 @@ export piton-config CruxProject:
 
     plugins:
         - {BelayConfiguration}
+        - {CruxTests}
 
     packages:
         - {Crux}
@@ -26,3 +28,6 @@ belay-config BelayConfiguration:
 piton-package Crux:
     name: crux
     root: ./spec
+
+test-config CruxTests:
+    against: spec

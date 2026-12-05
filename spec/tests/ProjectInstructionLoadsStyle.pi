@@ -1,0 +1,7 @@
+use ./lib
+
+export test ProjectInstructionLoadsStyle:
+    expects:
+        The crux package entry exports a project instruction that tells the
+        agent to load crux-spec-style before it writes, changes, refactors or
+        reviews a .pi file.

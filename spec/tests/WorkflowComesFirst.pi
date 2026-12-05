@@ -1,0 +1,7 @@
+use ./lib
+
+export test WorkflowComesFirst:
+    expects:
+        In crux-spec-describe, crux-spec-develop and crux-spec-style, the steps
+        of the skill itself render before the rules that the skill shares with
+        other skills.
