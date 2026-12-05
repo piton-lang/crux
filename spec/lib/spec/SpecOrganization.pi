@@ -1,13 +1,20 @@
 export anchor SpecOrganization:
-    base:
+    rules:
         - Put one exported anchor in each file. Give the file the name of the
             anchor.
-        - Put related files in one folder. Give each folder an index.pi with
-            from ./X export * for each file.
+        - Put two or more exported anchors in one file only for a very good
+            reason. Write the reason in a comment at the top of that file.
+        - Put the files of one topic in one folder. Give each folder an index.pi
+            with from ./X export * for each file.
         - Make a new folder when a topic has more than one file, or when a
             folder holds unrelated topics.
+        - Put shared abstract bases and shared fragments in a lib folder.
         - Make sure that the entry reaches each new file through the index
-            files.
-        - Use the words of the user for names. Anchor names are UpperCamelCase.
-            Property names are lowerCamelCase.
-        - Use \ @{X} \ to refer to an anchor. Do not copy its content.
+            files. Use piton reach to find files that nothing reaches. Tests do
+            not need to be reachable.
+        - Keep exported names stable. Other projects can import them. Get
+            approval from the user before you change an exported name.
+        - Use the words of the user for names. Use one name for one concept in
+            all of the specification.
+        - Anchor names are UpperCamelCase. Property names are lowerCamelCase.
+            Exported constant lists are SCREAMING_CASE.

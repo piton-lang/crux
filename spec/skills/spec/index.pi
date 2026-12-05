@@ -1,2 +1,3 @@
 from ./CruxSpecDescribe export *
 from ./CruxSpecDevelop export *
+from ./CruxSpecStyle export *

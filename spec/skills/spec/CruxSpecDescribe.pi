@@ -1,7 +1,6 @@
 use @piton/belay
 
 from ../../lib/BaseSpecSkill import BaseSpecSkill
-from ../../lib/spec/SpecRefactoring import SpecRefactoring
 
 export skill CruxSpecDescribe extends BaseSpecSkill:
     description:
@@ -49,9 +48,8 @@ export skill CruxSpecDescribe extends BaseSpecSkill:
 
     refactoring:
         After each change, examine the files that you changed and the files near
-        them. Refactor when you find one of these problems.
-
-        {SpecRefactoring.base}
+        them. Refactor when you find a problem from Spec Refactoring. Obey its
+        rules.
 
     report:
         After each statement, give a short report.

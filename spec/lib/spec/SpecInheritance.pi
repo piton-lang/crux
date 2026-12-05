@@ -1,8 +1,19 @@
 export anchor SpecInheritance:
-    base:
-        - Use inheritance when two or more anchors share properties.
-        - Put the shared properties in an abstract base. Put shared bases in a
-            lib folder.
+    rules:
+        - Use inheritance when two or more anchors share properties. Put the
+            shared properties in an abstract base.
+        - To share text inside one property, copy it from a fragment anchor. Do
+            not make a base for it.
         - Do not make a base for only one anchor.
         - Give an abstract base a keyword when many anchors implement it.
-        - Keep each inheritance chain short.
+        - Keep each inheritance chain short. Do not add a level that adds no
+            properties.
+        - Write the contract of an abstract base as constraints. Write a
+            required property as \ name:: string \ and an optional property as
+            \ name:: string:: null: null \ . Then piton check finds each missing
+            property.
+        - Use a constraint for each value that comes from outside the anchor,
+            such as settings and lists of constructs. Use extends Foo[] for a
+            list of anchors. Do not use any when a narrower type is correct.
+        - Use self only for a value that a child anchor gives. Use this for the
+            value of the anchor that holds the text.

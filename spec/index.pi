@@ -1,5 +1,7 @@
 // Package entry for crux.
-// Consumers import the exported skills from here, directly or through
-// the skills index. Add each new skill file under skills/ and re-export
-// it from skills/index.pi so this entry reaches it.
+// Consumers import the exported skills and instructions from here, directly
+// or through the index of each folder. Add each new skill file under skills/,
+// and each new instruction file under instructions/. Re-export it from the
+// index of its folder so this entry reaches it.
+from ./instructions export *
 from ./skills export *

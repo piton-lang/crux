@@ -1,0 +1,10 @@
+use @piton/belay
+
+export project-instruction UseCruxSpecStyle:
+    description:
+        Makes the agent load the crux-spec-style skill before it changes Piton
+        source.
+    prompt:
+        Before you write, change, refactor or review a .pi file, load the
+        crux-spec-style skill and obey its rules. Do this also when no other
+        skill is in use.

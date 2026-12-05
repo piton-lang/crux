@@ -6,7 +6,7 @@ from ./SpecWriting import SpecWriting
 
 export abstract anchor BaseSpecSkill extends PitonFluency, SpecWriting, Skill as skill:
     simplifiedTechnicalEnglish:
-        {AsdSte100.base}
+        {AsdSte100.rules}
 
     replyShape:
         - Put the answer or the next action in the first line.

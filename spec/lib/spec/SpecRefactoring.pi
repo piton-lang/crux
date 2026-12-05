@@ -1,13 +1,31 @@
 export anchor SpecRefactoring:
-    base:
-        Refactoring spec should be done when
+    problems:
+        Refactor when you find one of these problems.
 
         - The same text or the same properties in two or more anchors.
-        - A file with more than one exported anchor.
-        - An anchor that holds more than one topic.
-        - A folder that holds unrelated topics, or too many files.
-        - A base or a folder that has no purpose now.
+        - Inherited content that an anchor writes again, where super can add to
+            it.
+        - A key with a general name, such as base, notes or misc.
+        - A key, an anchor or a folder that holds more than one topic.
+        - A paragraph of more than 6 sentences.
+        - Reasons, examples or research mixed with requirements.
+        - A requirement that a test cannot examine.
+        - A base that has only one implementer, or a base or a folder that has
+            no purpose now.
+        - A file with more than one exported anchor and no written reason.
+        - A file that the entry does not reach, except a test.
+        - A Markdown link to a part of the specification.
 
-        A refactor must not change the meaning of the specification. A refactor
-        that renames an export or moves more than 5 files needs approval from
-        the user first.
+    rules:
+        Obey these rules when you refactor.
+
+        - A refactor must not change the meaning of the specification.
+        - Before the refactor, keep a copy of the generated output, or make sure
+            that git holds it. After the refactor, run piton build and compare
+            the output.
+        - Only headings and the order of sections can change. If other output
+            changes, the refactor changed the meaning. Undo that change, or tell
+            the user about it and get approval.
+        - Refactor in small steps. Run piton check after each step.
+        - A refactor that renames an export or moves more than 5 files needs
+            approval from the user first.

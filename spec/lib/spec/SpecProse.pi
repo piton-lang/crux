@@ -1,0 +1,16 @@
+export anchor SpecProse:
+    rules:
+        - Write the prose of a specification in ASD-STE100 Simplified Technical
+            English.
+        - Write one requirement in each sentence. Write each requirement so that
+            a test can examine it.
+        - Write a requirement as a fact or a command. Do not use words that make
+            it weak, such as usually or if possible.
+        - Specify behavior, not implementation. Specify an implementation only
+            when the user chose it.
+        - Keep requirements apart from reasons. Put reasons in a rationale key
+            and examples in an examples key. Put research in a separate document
+            and refer to it.
+        - Write what is out of scope as non-goals.
+        - If a decision is not made, write that it is unspecified and record it
+            as an open question. Do not guess.

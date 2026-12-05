@@ -1,5 +1,5 @@
 export anchor AsdSte100:
-    base:
+    rules:
         Write in ASD-STE100 Simplified Technical English.
 
         This rule applies while this skill is in use. It does not stop when the

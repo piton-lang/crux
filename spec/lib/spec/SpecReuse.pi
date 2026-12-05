@@ -1,0 +1,15 @@
+export anchor SpecReuse:
+    rules:
+        - Write each fact one time. Other places copy that source or refer to
+            it. Do not copy text by hand.
+        - Use \ {X.property} \ to copy content into place. Use it for guidance
+            that the reader must always see.
+        - Use \ @{X} \ to refer to an anchor. The reader opens the link only
+            when the work needs it. Use it for detail that the reader needs only
+            sometimes.
+        - Use \ ${X} \ to write only the name of an anchor.
+        - To add items to an inherited list, start the block with
+            \ + {super.items} \ and then write the new items. Do not write the
+            inherited items again.
+        - Use \ @{X} \ for each link to the specification, because Piton checks
+            it. Use Markdown links only for resources outside the specification.

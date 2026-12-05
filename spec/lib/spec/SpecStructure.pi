@@ -1,0 +1,20 @@
+export anchor SpecStructure:
+    rules:
+        - Put structure in keys and lists. Put prose in string blocks.
+        - Give each concern its own key. Do not put two concerns in one key.
+        - A key name becomes a heading in the compiled output. Give each key a
+            name that is a good heading, such as failureHandling. Do not use
+            general names, such as base, notes or misc.
+        - Use a list for facts that have the same shape. Use prose for one idea
+            and its explanation.
+        - Write 6 sentences or fewer in a paragraph. Divide a longer paragraph
+            into keys or into a list.
+        - Put all text below a key. Text directly in an anchor body, without a
+            key, does not compile, and Piton gives no error.
+        - A nested dictionary that holds only simple values compiles to a code
+            block, not to headings. To get headings, start the block with a
+            prose line or a list.
+        - In prose, a line that starts with a hyphen and a space becomes a list
+            item. A line that starts with a word and a colon becomes a key.
+            Escape these lines or wrap the text at a different word.
+        - Put an escape block around each code example and each table.

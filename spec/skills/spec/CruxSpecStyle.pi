@@ -1,0 +1,46 @@
+use @piton/belay
+
+from ../../lib/BaseSpecSkill import BaseSpecSkill
+
+export skill CruxSpecStyle extends BaseSpecSkill:
+    description:
+        Writes and refactors Piton specifications so that they are clean, simple
+        and easy to reuse. It gives the rules for structure, modules, reuse,
+        inheritance, prose and refactoring.
+    useWhen:
+        you write, change, move, rename, refactor or review a .pi file or
+        piton.config.pi. This includes requests to add to the spec, change the
+        spec, edit an anchor, a skill, an instruction or a test, add a property,
+        fix a piton check error, clean up the spec, or write a requirement into
+        the specification
+    prompt:
+        Obey the rules of this skill each time you write, change or refactor
+        Piton source. The Piton fluency reference tells what Piton can do. This
+        skill tells which form to choose.
+
+        If the project uses a different convention, obey the project. Tell the
+        user about the difference one time.
+
+    writing:
+        - Read the files near the change. Find their conventions.
+        - Find out if the specification already holds the fact. If it does,
+            change that source. Do not write the fact again.
+        - Choose the location of the change. Use the rules in Spec Organization.
+        - Write the change. Use the rules in Spec Structure, Spec Reuse, Spec
+            Inheritance, Spec Prose and Spec Expressions.
+        - Examine the changed files and the files near them for the problems in
+            Spec Refactoring. Fix each problem that your change caused. Tell the
+            user about other problems. Do not fix them without approval.
+        - Run piton format, piton check and piton build. Read the diff of the
+            generated output. Run piton reach.
+
+    refactoring:
+        - Refactor when the user asks, or when your change caused the problem.
+        - Obey the rules in Spec Refactoring.
+        - Report each refactor, its reason and the result of the output
+            comparison.
+
+    review:
+        When the user asks for a review, do not change files. Give each problem
+        with its file, the rule that it breaks and the fix. Put the most
+        important problem first.

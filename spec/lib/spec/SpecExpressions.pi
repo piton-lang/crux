@@ -1,0 +1,8 @@
+export anchor SpecExpressions:
+    rules:
+        - Use an expression only when it removes repetition or connects two
+            values. Write a plain value when it is sufficient.
+        - Do not write a ternary inside a ternary.
+        - Put the full expression in the braces. Put quotes around each string
+            in an expression.
+        - Escape each brace that is text.

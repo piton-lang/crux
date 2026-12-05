@@ -1,5 +1,5 @@
 export anchor WorkingWithPiton:
-    base:
+    rules:
         Read piton.config.pi to find the source root, the entry, the output, the
         plugins and the adapters. Then read the entry and its index files to the
         anchors of the task. The compiled reference gives an overview. If it

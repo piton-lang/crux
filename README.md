@@ -2,10 +2,13 @@
 
 A Piton package that provides skills for working with Piton.
 
+It needs piton 0.2.8 or newer, for `project-instruction`.
+
 | Skill | What it does |
 | --- | --- |
 | `crux-spec-describe` | Takes descriptions and statements about what to build, one at a time, and writes each one into the specification. After each statement it places the requirement, resolves conflicts with the user, refactors to keep the specification simple, validates the build, and asks for the next statement. |
 | `crux-spec-develop` | Transforms a project idea, however vague, a feature request, technical question, or high-level requirement into a well-researched, appropriately detailed specification, including structured feature proposals that remain proposals until accepted, balancing research, decomposition, and focused clarification, and integrating only authorized changes. For a new project it runs a short, budgeted interview to an initial specification, then lets the user accept it or keep refining it in further rounds. |
+| `crux-spec-style` | Gives the rules for clean Piton specifications: structure, modules, reuse, inheritance, prose and refactoring. Used whenever `.pi` source is written, changed, refactored or reviewed. A refactor must leave the generated output unchanged except for headings and section order. |
 
 The package is installed with the Piton package manager and compiled by the consuming
 project's own Belay configuration, so it works with whichever adapters
@@ -46,6 +49,17 @@ or take everything the package exports:
 from crux export *
 ```
 
+The package also exports `UseCruxSpecStyle`, a project instruction. It
+tells the agent to load `crux-spec-style` before it changes any `.pi`
+file. `from crux export *` includes it. If you import names one by one,
+import and export it too:
+
+```piton
+from crux import CruxSpecStyle, UseCruxSpecStyle
+export CruxSpecStyle
+export UseCruxSpecStyle
+```
+
 Then run `piton build` in the consuming project. Each skill is emitted
 by the consuming project's adapters into that tool's skill directory.
 
@@ -56,10 +70,12 @@ by the consuming project's adapters into that tool's skill directory.
 | `piton.config.pi` | Project config: source root, entry, Belay preview build, and the `crux` package declaration. Not installed. |
 | `spec/index.pi` | Package entry. Everything a consumer can import is re-exported here. |
 | `spec/skills/index.pi` | Skills index. Re-exports each skill family's index. |
+| `spec/instructions/` | Project instructions, one per file, with `index.pi` re-exporting them. Belay writes each one to the instruction file at the consuming project's root. |
 | `spec/skills/spec/` | Specification skills (`crux-spec-*`), one per file, named after the skill anchor, with `index.pi` re-exporting them. |
-| `spec/skills/lib/BaseSpecSkill.pi` | Abstract base every skill extends. It is never compiled or emitted on its own; its shared properties are inherited by each concrete skill and serialized as sections after that skill's own prompt. |
-| `spec/skills/lib/PitonFluency.pi` | Abstract base holding the instruction for reading Piton fluency, inherited through `BaseSpecSkill`. |
-| `spec/skills/lib/SpecWriting.pi` | Abstract base holding the guidance for reading and changing Piton specifications, inherited through `BaseSpecSkill`. |
+| `spec/lib/BaseSpecSkill.pi` | Abstract base every skill extends. It is never compiled or emitted on its own; its shared properties are inherited by each concrete skill and serialized as sections after that skill's own prompt. |
+| `spec/lib/PitonFluency.pi` | Abstract base holding the instruction for reading Piton fluency, inherited through `BaseSpecSkill`. |
+| `spec/lib/SpecWriting.pi` | Abstract base that embeds the spec-writing rules, inherited through `BaseSpecSkill`. |
+| `spec/lib/spec/` | The spec-writing rules, one fragment anchor per file (`SpecStructure`, `SpecOrganization`, `SpecReuse`, `SpecInheritance`, `SpecProse`, `SpecExpressions`, `SpecRefactoring`). Each is the single source of its rules and is embedded by `SpecWriting`. |
 | `evals/` | Conversational evaluation scenarios for the skills, run in a live agent session. Static checks do not substitute for them. |
 
 Only the tree under the package `root` (`spec/`) is installed into
